@@ -1,0 +1,31 @@
+﻿sheet,excel_row,issue,action
+CN,136,"Giá mua ngoại tệ = 0, giá vốn nhập tay","Giữ, gắn cờ"
+CN,136,Tổng vốn gõ tay thay vì công thức,"Giữ, gắn cờ"
+CN,146,Giá mua ghi bằng chữ (ngoại tệ khác),"Giữ số VND, bỏ giá ngoại tệ"
+Delpi,372,Giá vốn = 0 nhưng có giá bán,Loại khỏi phân tích (tránh thổi phồng lãi)
+Delpi,373,Giá vốn = 0 nhưng có giá bán,Loại khỏi phân tích (tránh thổi phồng lãi)
+Delpi,390,Giá vốn = 0 nhưng có giá bán,Loại khỏi phân tích (tránh thổi phồng lãi)
+Delpi,419,Giá vốn = 0 nhưng có giá bán,Loại khỏi phân tích (tránh thổi phồng lãi)
+GunPrimer,54,Không có người mua (chỉ báo giá),Loại dòng
+GunPrimer,55,Không có người mua (chỉ báo giá),Loại dòng
+GunPrimer,6,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,7,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,8,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,19,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,20,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,21,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,30,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,31,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,46,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,47,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+Delpi,351,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,75,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,76,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,77,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+GunPrimer,88,Đơn của chủ shop (dùng cá nhân/nội bộ),Loại khỏi phân tích
+Delpi,36,Thiếu link Facebook hợp lệ,Tạm định danh bằng tên
+JP,18,Đơn bán lỗ,"Giữ, đưa vào phân tích"
+CN,40,Đơn bán lỗ,"Giữ, đưa vào phân tích"
+JP,68,Đơn bán lỗ,"Giữ, đưa vào phân tích"
+CN,88,Đơn bán lỗ,"Giữ, đưa vào phân tích"
+CN,141,Đơn bán lỗ,"Giữ, đưa vào phân tích"

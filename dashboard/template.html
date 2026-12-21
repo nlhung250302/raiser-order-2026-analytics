@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raiser Order: Dashboard kinh doanh 2026</title>
+<style>
+:root{--bg:#f9f9f9;--card:#fff;--ink:#191919;--ink2:#666;--grid:#e8e8e8;--s1:#257de0;--s2:#f47230}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--s1:#338ced;--s2:#e76624}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 16px}h1{margin:0;font-size:22px}h2{font-size:15px;margin:0 0 2px}
+.sub{color:var(--ink2);margin:0 0 12px;font-size:13px}
+.filters{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}select{font:inherit;padding:4px 8px;background:var(--card);color:var(--ink);border:1px solid var(--grid);border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--grid);border-radius:10px;padding:14px}.wide{grid-column:1/-1}
+.kpi b{display:block;font-size:22px}.kpi span{color:var(--ink2);font-size:12px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink2);margin-bottom:6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.cols{display:flex;align-items:flex-end;gap:6px;height:220px;border-bottom:1px solid var(--grid);padding-top:20px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%;position:relative}
+.seg{width:100%;max-width:36px;margin:0 auto}.seg.top{border-radius:4px 4px 0 0}
+.col em{font-style:normal;font-size:11px;text-align:center;color:var(--ink2);white-space:nowrap}
+.xl{display:flex;gap:6px}.xl span{flex:1;text-align:center;font-size:11px;color:var(--ink2);margin-top:4px}
+.row{display:grid;grid-template-columns:170px 1fr 150px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.bar{height:14px;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}.row small{color:var(--ink2);text-align:right}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:5px 6px;border-bottom:1px solid var(--grid);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--ink2);font-weight:500}
+.scroll{overflow-x:auto}
+#tip{position:fixed;display:none;background:var(--card);border:1px solid var(--grid);box-shadow:0 4px 14px #0003;border-radius:8px;padding:8px 10px;font-size:12px;pointer-events:none;white-space:pre}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.row{grid-template-columns:110px 1fr 110px}.col em{display:none}}
+</style></head><body><main>
+<h1>Raiser Order: hiệu quả kinh doanh 2026</h1>
+<p class="sub">Order theo yêu cầu (Nhật, Trung, Hàn) và gom đợt decal, GunPrimer từ Hàn Quốc. Dữ liệu từ __FROM__ đến __TO__ (tháng cuối chưa trọn). Khách hàng đã ẩn danh. Lợi nhuận là lợi nhuận gộp.</p>
+<div class="filters"><label>Nhóm đơn <select id="fb"></select></label><label>Thị trường <select id="fm"></select></label><label>Loại sản phẩm <select id="fc"></select></label></div>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<section class="card wide"><h2>Doanh thu theo tháng</h2><p class="sub">Đơn vị: triệu VND</p><div class="legend" id="lg1"></div><div id="rev"></div></section>
+<section class="card wide"><h2>Lợi nhuận gộp theo tháng</h2><p class="sub">Đơn vị: triệu VND</p><div class="legend" id="lg2"></div><div id="pro"></div></section>
+<section class="card"><h2>Biên lãi theo giá trị đơn</h2><p class="sub">Lọc Nhóm đơn = "Order theo yêu cầu" để so đúng: khi xem chung, nhóm dưới 500k chịu ảnh hưởng của decal biên cao</p><div id="band"></div></section>
+<section class="card"><h2>Lợi nhuận theo loại sản phẩm</h2><p class="sub">Theo quy tắc phân loại của shop, kèm biên lãi</p><div id="line"></div></section>
+<section class="card wide"><h2>Hiệu quả theo loại sản phẩm</h2><p class="sub">Doanh thu, lợi nhuận: triệu VND</p><div class="scroll" id="cat"></div></section>
+<section class="card"><h2>Thị trường và nguồn mua</h2><p class="sub">Doanh thu, lợi nhuận: triệu VND</p><div class="scroll" id="src"></div></section>
+<section class="card"><h2>10 khách hàng doanh thu cao nhất</h2><p class="sub" id="conc"></p><div class="scroll" id="cus"></div></section>
+<section class="card"><h2>Giá vốn gồm những gì?</h2><p class="sub">Đơn Order theo yêu cầu: giá hàng, phí dịch vụ 3% và ship, so với lãi gộp</p><div class="scroll" id="cost"></div></section>
+<section class="card"><h2>Ship trên doanh thu: nửa đầu và nửa cuối năm</h2><p class="sub">Ship ghi một lần cho mỗi kiện hàng; "dòng/kiện" là số món trong một lần mua</p><div class="scroll" id="ship"></div></section>
+<section class="card"><h2>Biến động khách hàng: T1-6 so với T7-11</h2><p class="sub">Doanh thu trung bình mỗi tháng, triệu VND. Khách chỉ mua 1 lần ở T1-6 chưa chắc đã rời bỏ</p><div class="scroll" id="flow"></div></section>
+<section class="card"><h2>Khách mới mỗi tháng</h2><p class="sub">Tháng của lần mua đầu tiên, không theo bộ lọc. Tháng 12 chưa trọn</p><div id="newc"></div></section>
+<section class="card wide"><h2>Bảng số liệu theo tháng</h2><p class="sub">Triệu VND</p><div class="scroll" id="tbl"></div></section>
+</div></main><div id="tip"></div>
+<script>
+const D=__DATA__; // [tháng, mảng, thị trường, nguồn, dòng SP, khách, doanh thu, lợi nhuận]
+const B=["Order theo yêu cầu","Gom đợt Hàn (decal, GunPrimer)"],C=["var(--s1)","var(--s2)"];
+const $=s=>document.querySelector(s),sum=(a,i)=>a.reduce((t,r)=>t+r[i],0),M=v=>(v/1e6).toLocaleString("vi-VN",{maximumFractionDigits:1}),P=(p,r)=>r?(100*p/r).toFixed(1)+"%":"–";
+const group=(a,i)=>a.reduce((m,r)=>((m[r[i]]??=[]).push(r),m),{});
+for(const[id,i]of[["fb",1],["fm",2],["fc",4]]){$("#"+id).innerHTML=["Tất cả",...new Set(D.map(r=>r[i]))].map(x=>`<option>${x}</option>`).join("");$("#"+id).onchange=draw}
+const months=[...new Set(D.map(r=>r[0]))].sort();
+function cols(el,data,idx){
+ const vals=months.map(m=>B.map(b=>sum(data.filter(r=>r[0]==m&&r[1]==b),idx))),max=Math.max(1,...vals.map(v=>v[0]+v[1]));
+ $(el).innerHTML=`<div class="cols">${vals.map((v,k)=>{const top=v[1]>0?1:0;return `<div class="col" data-tip="Tháng ${months[k].slice(5)}/${months[k].slice(0,4)}\n${B[0]}: ${M(v[0])} tr\n${B[1]}: ${M(v[1])} tr\nTổng: ${M(v[0]+v[1])} tr"><em>${M(v[0]+v[1])}</em>${[1,0].map(j=>v[j]>0?`<div class="seg ${j==top?"top":""}" style="height:${v[j]/max*88}%;background:${C[j]}"></div>`:"").join("")}</div>`}).join("")}</div><div class="xl">${months.map(m=>`<span>T${+m.slice(5)}</span>`).join("")}</div>`}
+function bars(el,items){const max=Math.max(1e-9,...items.map(x=>x[1]));
+ $(el).innerHTML=items.map(([n,v,label,tip])=>`<div class="row" data-tip="${n}\n${tip}"><span>${n}</span><div><div class="bar" style="width:${Math.max(0,v)/max*100}%"></div></div><small>${label}</small></div>`).join("")||"Không có dữ liệu"}
+function table(el,head,rows){$(el).innerHTML=`<table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`}
+function draw(){
+ const fb=$("#fb").value,fm=$("#fm").value,fc=$("#fc").value,d=D.filter(r=>(fb=="Tất cả"||r[1]==fb)&&(fm=="Tất cả"||r[2]==fm)&&(fc=="Tất cả"||r[4]==fc));
+ const R=sum(d,6),Pr=sum(d,7),cg=group(d,5);
+ $("#kpis").innerHTML=[["Doanh thu (triệu)",M(R)],["Lợi nhuận gộp (triệu)",M(Pr)],["Biên lãi gộp",P(Pr,R)],["Số dòng đơn",d.length],["Khách hàng",Object.keys(cg).length]].map(([k,v])=>`<div class="card kpi"><span>${k}</span><b>${v}</b></div>`).join("");
+ $("#lg1").innerHTML=$("#lg2").innerHTML=B.map((b,i)=>`<span><i style="background:${C[i]}"></i>${b}</span>`).join("");
+ cols("#rev",d,6);cols("#pro",d,7);
+ const bands=[["< 500k",0,5e5],["500k - <1tr",5e5,1e6],["1 - <2tr",1e6,2e6],["2 - <4tr",2e6,4e6],["từ 4tr",4e6,1e12]];
+ bars("#band",bands.map(([n,a,z])=>{const x=d.filter(r=>r[6]>=a&&r[6]<z),rv=sum(x,6),p=sum(x,7);return[n,rv?p/rv:0,`${P(p,rv)} · ${x.length} dòng`,`Doanh thu ${M(rv)} tr\nLãi ${M(p)} tr`]}).filter(x=>!x[2].endsWith("· 0 dòng")));
+ bars("#line",Object.entries(group(d,4)).map(([n,x])=>[n,sum(x,7),`${M(sum(x,7))} tr · ${P(sum(x,7),sum(x,6))}`,`Doanh thu ${M(sum(x,6))} tr\n${x.length} dòng`]).sort((a,b)=>b[1]-a[1]));
+ table("#cat",["Loại sản phẩm","Dòng","Doanh thu","% doanh thu","Lãi","Biên"],Object.entries(group(d,4)).sort((a,b)=>sum(b[1],6)-sum(a[1],6)).map(([n,x])=>[n,x.length,M(sum(x,6)),P(sum(x,6),R),M(sum(x,7)),P(sum(x,7),sum(x,6))]));
+ table("#src",["Thị trường · nguồn","Dòng","Doanh thu","Lãi","Biên"],Object.values(group(d.map(r=>[...r,r[2]+" · "+r[3]]),12)).sort((a,b)=>sum(b,6)-sum(a,6)).map(x=>[x[0][12],x.length,M(sum(x,6)),M(sum(x,7)),P(sum(x,7),sum(x,6))]));
+ const cu=Object.entries(cg).map(([n,x])=>[n,x.length,sum(x,6),sum(x,7)]).sort((a,b)=>b[2]-a[2]).slice(0,10);
+ $("#conc").textContent=`Nhóm này chiếm ${P(sum(cu,2),R)} doanh thu`;
+ table("#cus",["Mã khách","Dòng","Doanh thu","Lãi"],cu.map(c=>[c[0],c[1],M(c[2]),M(c[3])]));
+ extra(d);
+ table("#tbl",["Tháng","DT order","DT gom đợt Hàn","Lãi order","Lãi gom đợt Hàn","Biên chung"],months.map(m=>{const x=d.filter(r=>r[0]==m),f=(b,i)=>M(sum(x.filter(r=>r[1]==b),i));return[m,f(B[0],6),f(B[1],6),f(B[0],7),f(B[1],7),P(sum(x,7),sum(x,6))]}));
+}
+const H1=m=>m<="2026-06",H2=m=>m>="2026-07"&&m<="2026-11";
+function extra(d){
+ const f=d.filter(r=>r[10]!=null),mk=group(f,2);
+ if(!f.length)$("#cost").textContent="Chỉ có số liệu cho nhóm Order theo yêu cầu";else
+ table("#cost",["Thị trường","Dòng","Hàng","Phí 3%","Ship","Phí / lãi","Ship / lãi"],[...Object.entries(mk),["Tất cả",f]].map(([n,x])=>{const c=sum(x,8)+sum(x,9)+sum(x,10);return[n,x.length,P(sum(x,8),c),P(sum(x,9),c),P(sum(x,10),c),P(sum(x,9),sum(x,7)),P(sum(x,10),sum(x,7))]}));
+ const sh=[];for(const[n,x]of Object.entries(mk))for(const[l,fn]of[["T1-6",H1],["T7-11",H2]]){const y=x.filter(r=>fn(r[0]));if(y.length){const pk=new Set(y.map(r=>r[5]+r[11]));sh.push([n+" · "+l,y.length,(y.length/pk.size).toFixed(2),Math.round(sum(y,10)/pk.size/1000)+"k",P(sum(y,10),sum(y,6)),P(sum(y,7),sum(y,6))])}}
+ if(sh.length)table("#ship",["Thị trường · giai đoạn","Dòng","Dòng/kiện","Ship/kiện","Ship / doanh thu","Biên lãi"],sh);else $("#ship").textContent="Không có dữ liệu";
+ const c={};d.forEach(r=>{const x=c[r[5]]??={a:0,b:0};if(r[0]<="2026-06")x.a+=r[6]/6;else if(r[0]<="2026-11")x.b+=r[6]/5});
+ const g=[["Chỉ mua ở T1-6",0,0,0],["Mua ở cả hai giai đoạn",0,0,0],["Chỉ mua ở T7-11 (khách mới)",0,0,0]];
+ Object.values(c).forEach(x=>{const k=x.a>0&&x.b>0?1:x.a>0?0:x.b>0?2:-1;if(k>=0){g[k][1]++;g[k][2]+=x.a;g[k][3]+=x.b}});
+ const T=g.reduce((a,r)=>[a[0]+r[1],a[1]+r[2],a[2]+r[3]],[0,0,0]);
+ table("#flow",["Nhóm khách","Số khách","T1-6","T7-11","Thay đổi"],[...g.map(r=>[r[0],r[1],M(r[2]),M(r[3]),M(r[3]-r[2])]),["Tổng",T[0],M(T[1]),M(T[2]),M(T[2]-T[1])]]);
+}
+const first={};D.forEach(r=>{if(!first[r[5]]||r[0]<first[r[5]])first[r[5]]=r[0]});
+bars("#newc",months.map(m=>{const v=Object.values(first).filter(x=>x==m).length;return["T"+ +m.slice(5),v,v+" khách","Khách có lần mua đầu trong tháng "+m]}));
+document.onmousemove=e=>{const t=e.target.closest("[data-tip]"),tip=$("#tip");if(!t){tip.style.display="none";return}tip.textContent=t.dataset.tip;tip.style.display="block";tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=Math.min(e.clientY+12,innerHeight-tip.offsetHeight-8)+"px"};
+draw();
+</script></body></html>
